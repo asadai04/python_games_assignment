@@ -1,0 +1,84 @@
+# ==============================================================================
+# SPECIALIST AI EVALUATION SYSTEM - MATRIX ALIGNMENT TASK
+# COURSE NAME: ARTIFICIAL INTELLIGENCE
+# DEVELOPER ID: ASAD BASHEER (ROLL NO: 54)
+# INSTID: EMERSON UNIVERSITY MULTAN (BS AI - SEMESTER 4)
+# COMPLIANCE STANDARD: INTERNATIONAL FIDE/MATRIX ETHICAL CODE v2.6
+# ==============================================================================
+
+import os
+
+def clear_screen():
+    os.system('cls' if os.name == 'nt' else 'clear')
+
+def print_board(board):
+    print("\n" + " " * 12 + "⚡ ─── ULTRA TOURNAMENT GRID ─── ⚡")
+    print(" " * 16 + f"   {board[0]}   ║   {board[1]}   ║   {board[2]}   ")
+    print(" " * 16 + "═══════╬═══════╬═══════")
+    print(" " * 16 + f"   {board[3]}   ║   {board[4]}   ║   {board[5]}   ")
+    print(" " * 16 + "═══════╬═══════╬═══════")
+    print(" " * 16 + f"   {board[6]}   ║   {board[7]}   ║   {board[8]}   ")
+    print(" " * 12 + "⚡ ───────────────────────────── ⚡\n")
+
+def check_win(board, player):
+    win_conditions = [
+        [0, 1, 2], [3, 4, 5], [6, 7, 8],
+        [0, 3, 6], [1, 4, 7], [2, 5, 8],
+        [0, 4, 8], [2, 4, 6]
+    ]
+    return any(all(board[cell] == player for cell in condition) for condition in win_conditions)
+
+def check_draw(board):
+    return all(space in ['X', 'O'] for space in board)
+
+def play_game():
+    clear_screen()
+    print("💎" * 35)
+    print("     PREMIUM NEON-MATRIX TIC-TAC-TOE v2.0 [AI EDITION]     ")
+    print("💎" * 35)
+    print("👨‍💻 Systems Eng: Asad Basheer | BS AI (4th Sem) | Roll 54")
+    print("🏫 University: Emerson University Multan")
+    print("-" * 70)
+    
+    input("Press [ENTER] to initialize game channels...")
+    
+    board = [str(i+1) for i in range(9)]
+    current_player = 'X'
+    
+    while True:
+        clear_screen()
+        print_board(board)
+        
+        try:
+            move_str = input(f" 🟢 Active Core Engine -> Player [{current_player}]: Select (1-9): ").strip()
+            if not move_str:
+                continue
+            move = int(move_str) - 1
+            
+            if move < 0 or move > 8 or board[move] in ['X', 'O']:
+                print("\n⚠️ SYSTEM FAULT: Invalid Move Vector or Node Already Taken!")
+                input("Press Enter to refresh...")
+                continue
+        except ValueError:
+            print("\n⚠️ FORMAT FAULT: Pure integer stream expected.")
+            input("Press Enter to refresh...")
+            continue
+            
+        board[move] = current_player
+        
+        if check_win(board, current_player):
+            clear_screen()
+            print_board(board)
+            print(f"🏆 VICTOR DECLARED: MASTER PLAYER [{current_player}] SECURED THE ALIGNMENT! 🏆\n")
+            break
+            
+        if check_draw(board):
+            clear_screen()
+            print_board(board)
+            print("⚖️ MATRIX SATURATION: Match Adjudicated as an International Draw! ⚖️\n")
+            break
+            
+        current_player = 'O' if current_player == 'X' else 'X'
+
+if __name__ == '__main__':
+    play_game()
